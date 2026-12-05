@@ -1,0 +1,31 @@
+@extends('layouts.admin')
+@section('title', 'Jabatan — RuangHadir')
+@section('content')
+<x-admin.page-header title="Manajemen Jabatan" subtitle="Kelola jabatan / posisi pekerjaan">
+    <a href="{{ route('admin.positions.create') }}" class="btn btn-primary"><span class="material-symbols-outlined" style="font-size: 18px;">add</span>Tambah Jabatan</a>
+</x-admin.page-header>
+<x-admin.flash />
+<div class="table-wrap">
+    <table class="table-standard">
+        <thead><tr><th>Nama Jabatan</th><th>Deskripsi</th><th>Karyawan</th><th>Status</th><th class="text-right">Aksi</th></tr></thead>
+        <tbody>
+            @forelse($positions as $p)
+                <tr>
+                    <td class="font-label text-label-lg">{{ $p->position_name }}</td>
+                    <td class="text-on-surface-variant">{{ $p->description ?? '-' }}</td>
+                    <td class="tabular-nums">{{ $p->employees_count }}</td>
+                    <td><span class="badge {{ $p->is_active ? 'badge-success' : 'badge-neutral' }}">{{ $p->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
+                    <td><div class="flex items-center justify-end gap-2">
+                        <a href="{{ route('admin.positions.edit', $p) }}" class="btn btn-outline btn-sm">Ubah</a>
+                        @if($p->is_active)
+                        <form method="POST" action="{{ route('admin.positions.destroy', $p) }}" onsubmit="return confirm('Nonaktifkan jabatan ini?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline text-error">Nonaktifkan</button></form>
+                        @endif
+                    </div></td>
+                </tr>
+            @empty
+                <tr><td colspan="5" class="text-center text-on-surface-variant py-6">Belum ada jabatan.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+@endsection

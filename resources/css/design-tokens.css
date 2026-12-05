@@ -1,0 +1,129 @@
+/* ============================================================
+   RuangHadir — Sulawesi Heritage Warm Canvas
+   Design tokens (Tailwind v4 @theme) — canonical Stitch values
+   ============================================================ */
+
+@theme {
+    /* Colors */
+    --color-canvas-cream: #F5EFE5;
+    --color-ivory-white: #FFFCF7;
+    --color-heritage-maroon: #642F3B;
+    --color-terracotta: #B65F45;
+    --color-sand-beige: #D8B99D;
+    --color-olive-sage: #747A62;
+    --color-charcoal-brown: #342D2B;
+    --color-muted-gray: #89817A;
+
+    --color-primary: #642F3B;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #FFECEE;
+    --color-on-primary-container: #51202C;
+    --color-secondary: #97472F;
+    --color-on-secondary: #FFFFFF;
+    --color-secondary-container: #FFEDE8;
+    --color-on-secondary-container: #5B1A06;
+    --color-surface: #F5EFE5;
+    --color-surface-container-low: #FBEEEA;
+    --color-surface-container-lowest: #FFFCF7;
+    --color-surface-container: #EDE0DC;
+    --color-on-surface: #342D2B;
+    --color-on-surface-variant: #655C5A;
+    --color-outline: #89817A;
+    --color-outline-variant: #D8B99D;
+    --color-success: #434934;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #EEF4D6;
+    --color-on-success-container: #2D331F;
+    --color-warning: #92400E;
+    --color-on-warning: #FFFFFF;
+    --color-warning-container: #FEF3C7;
+    --color-on-warning-container: #78350F;
+    --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
+    --color-error-container: #FFDAD6;
+    --color-on-error-container: #410002;
+
+    /* Radii */
+    --radius-sm: 8px;
+    --radius-DEFAULT: 12px;
+    --radius-md: 14px;
+    --radius-lg: 16px;
+    --radius-xl: 18px;
+    --radius-full: 9999px;
+
+    /* Spacing */
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section: 32px;
+    --spacing-page-margin: 16px;
+
+    /* Fonts */
+    --font-display: "Plus Jakarta Sans", sans-serif;
+    --font-headline: "Plus Jakarta Sans", sans-serif;
+    --font-title: "Plus Jakarta Sans", sans-serif;
+    --font-body: "Instrument Sans", sans-serif;
+    --font-label: "Instrument Sans", sans-serif;
+    --font-mono: "Source Code Pro", monospace;
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+    /* Font sizes (with line-height / letter-spacing / weight) */
+    --text-display-lg: 40px;
+    --text-display-lg--line-height: 48px;
+    --text-display-lg--letter-spacing: -0.5px;
+    --text-display-lg--font-weight: 700;
+    --text-display-lg-mobile: 28px;
+    --text-display-lg-mobile--line-height: 36px;
+    --text-display-lg-mobile--letter-spacing: -0.25px;
+    --text-display-lg-mobile--font-weight: 700;
+    --text-headline-lg: 32px;
+    --text-headline-lg--line-height: 40px;
+    --text-headline-lg--letter-spacing: -0.25px;
+    --text-headline-lg--font-weight: 700;
+    --text-headline-lg-mobile: 24px;
+    --text-headline-lg-mobile--line-height: 32px;
+    --text-headline-lg-mobile--letter-spacing: -0.2px;
+    --text-headline-lg-mobile--font-weight: 700;
+    --text-headline-md: 22px;
+    --text-headline-md--line-height: 28px;
+    --text-headline-md--letter-spacing: -0.1px;
+    --text-headline-md--font-weight: 600;
+    --text-title-lg: 18px;
+    --text-title-lg--line-height: 24px;
+    --text-title-lg--font-weight: 600;
+    --text-title-md: 16px;
+    --text-title-md--line-height: 22px;
+    --text-title-md--font-weight: 600;
+    --text-body-lg: 15px;
+    --text-body-lg--line-height: 22px;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 20px;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--letter-spacing: 0.1px;
+    --text-label-lg--font-weight: 600;
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-md--letter-spacing: 0.2px;
+    --text-label-md--font-weight: 600;
+    --text-label-sm: 11px;
+    --text-label-sm--line-height: 14px;
+    --text-label-sm--letter-spacing: 0.3px;
+    --text-label-sm--font-weight: 500;
+    --text-mono-lg: 28px;
+    --text-mono-lg--line-height: 34px;
+    --text-mono-lg--letter-spacing: -0.5px;
+    --text-mono-lg--font-weight: 600;
+    --text-mono-sm: 12px;
+    --text-mono-sm--line-height: 16px;
+    --text-mono-sm--font-weight: 500;
+
+    /* Shadows */
+    --shadow-soft: 0 2px 10px rgba(52, 45, 43, 0.05);
+    --shadow-md: 0 4px 16px rgba(52, 45, 43, 0.08);
+
+    /* Motion */
+    --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — RuangHadir</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-cream': '#F5EFE5',
+        'ivory-white': '#FFFCF7',
+        'heritage-maroon': '#642F3B',
+        'terracotta': '#B65F45',
+        'sand-beige': '#D8B99D',
+        'olive-sage': '#747A62',
+        'charcoal-brown': '#342D2B',
+        'muted-gray': '#89817A',
+        'primary': '#642F3B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#51202C',
+        'secondary': '#97472F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#5B1A06',
+        'surface': '#F5EFE5',
+        'surface-container-low': '#FBEEEA',
+        'surface-container-lowest': '#FFFCF7',
+        'surface-container': '#EDE0DC',
+        'on-surface': '#342D2B',
+        'on-surface-variant': '#655C5A',
+        'outline': '#89817A',
+        'outline-variant': '#D8B99D',
+        'success': '#434934',
+        'on-success': '#FFFFFF',
+        'success-container': '#EEF4D6',
+        'on-success-container': '#2D331F',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-4 py-8 relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle Lipa Sabbe Woven Geometric Accent (Top Right) -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-6 -right-6 w-52 h-52 opacity-25 text-outline-variant">
+      <svg viewBox="0 0 160 160" fill="none" class="w-full h-full">
+        <path d="M80 8L112 40L80 72L48 40L80 8Z" stroke="currentColor" stroke-width="1.2"></path>
+        <path d="M128 56L160 88L128 120L96 88L128 56Z" stroke="currentColor" stroke-width="1.2"></path>
+        <path d="M80 22L98 40L80 58L62 40L80 22Z" stroke="#B65F45" stroke-opacity="0.45" stroke-width="1"></path>
+        <path d="M32 56L64 88L32 120L0 88L32 56Z" stroke="currentColor" stroke-width="1"></path>
+        <path d="M80 104L112 136L80 168L48 136L80 104Z" stroke="currentColor" stroke-width="1"></path>
+      </svg>
+    </div>
+
+    <!-- Very Subtle Pinisi Horizon Silhouette (Bottom Left Empty Space) -->
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-10 -left-6 w-48 h-32 opacity-10 text-primary">
+      <svg viewBox="0 0 200 120" fill="none" class="w-full h-full">
+        <path d="M82 18L82 78L44 78L82 18Z" fill="currentColor"></path>
+        <path d="M90 28L126 78L90 78L90 28Z" fill="#B65F45"></path>
+        <path d="M32 84H142L128 98H46L32 84Z" fill="currentColor"></path>
+        <path d="M12 106C36 100 60 100 84 106C108 112 132 112 156 106C170 102 182 102 192 105" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+    </div>
+
+    <!-- Top Brand & Pinisi Emblem -->
+    <header class="pt-6 pb-4 flex flex-col items-center text-center gap-3.5 relative z-10">
+      <div class="w-16 h-16 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm flex items-center justify-center">
+        <!-- Minimalist Pinisi Sailing Ship Silhouette -->
+        <svg viewBox="0 0 48 48" fill="none" class="w-9 h-9 text-primary" aria-hidden="true">
+          <path d="M22 8L22 31L11 31L22 8Z" fill="currentColor" fill-opacity="0.92"></path>
+          <path d="M25 12L35 31L25 31L25 12Z" fill="#B65F45"></path>
+          <path d="M7 33H41L36.5 39H11.5L7 33Z" fill="currentColor"></path>
+          <path d="M9 42C13 40.5 17 40.5 21 42C25 43.5 29 43.5 33 42C35.5 41 37.5 41 39 41.8" stroke="#D8B99D" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span class="font-headline text-title-lg text-primary tracking-tight" data-design-text-token="title-lg">RuangHadir</span>
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Presensi Karyawan Terintegrasi</span>
+      </div>
+    </header>
+
+    <!-- Login Card -->
+    <section class="relative z-10 my-auto py-4">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col overflow-hidden">
+        <!-- Subtle Lipa Sabbe Woven Accent Strip -->
+        <div aria-hidden="true" class="h-1.5 w-full bg-primary flex">
+          <div class="w-2/3 h-full bg-primary"></div>
+          <div class="w-1/6 h-full bg-terracotta"></div>
+          <div class="w-1/6 h-full bg-outline-variant"></div>
+        </div>
+
+        <div class="p-6 flex flex-col gap-6">
+          <header class="flex flex-col gap-2">
+            <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+              Selamat Datang Kembali
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Masuk dengan ID karyawan atau email kantor untuk mencatat kehadiran Anda hari ini.
+            </p>
+          </header>
+
+          <form id="login-form" class="flex flex-col gap-4" onsubmit="event.preventDefault(); handleLogin();">
+            <!-- ID Karyawan / Email -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">ID Karyawan atau Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-primary/70 absolute left-3.5 pointer-events-none" style="font-size: 20px;">badge</span>
+                <input id="employee-id" type="text" value="RH-024" placeholder="Contoh: RH-024 atau andi@nusakarya.id" class="w-full rounded bg-surface/40 border border-outline-variant pl-11 pr-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" required>
+              </div>
+            </label>
+
+            <!-- Kata Sandi with Visibility Toggle -->
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kata Sandi</span>
+                <a href="#lupa-sandi" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">Lupa sandi?</a>
+              </div>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-primary/70 absolute left-3.5 pointer-events-none" style="font-size: 20px;">lock</span>
+                <input id="password-input" type="password" value="••••••••••" autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full rounded bg-surface/40 border border-outline-variant pl-11 pr-11 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" required>
+                <button type="button" id="toggle-password" aria-label="Tampilkan atau sembunyikan kata sandi" onclick="togglePasswordVisibility()" class="absolute right-3 text-on-surface-variant hover:text-primary p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span id="eye-icon" class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Primary Login Button -->
+            <div class="pt-2">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.99] transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Masuk ke RuangHadir</span>
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Feedback Notice -->
+          <div id="login-notice" class="hidden rounded-md bg-success-container text-on-success-container px-4 py-3 text-body-md flex items-center gap-2" role="status">
+            <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+            <span data-design-text-token="body-md">Berhasil masuk sebagai Andi Pratama (RH-024).</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Subtle Lipa Sabbe Woven Divider & Footer -->
+    <footer class="pt-6 pb-2 flex flex-col items-center gap-3 relative z-10">
+      <div aria-hidden="true" class="w-36 h-2.5 text-outline-variant opacity-80">
+        <svg viewBox="0 0 128 8" fill="none" class="w-full h-full">
+          <path d="M0 4L8 0L16 4L24 0L32 4L40 0L48 4L56 0L64 4L72 0L80 4L88 0L96 4L104 0L112 4L120 0L128 4" stroke="currentColor" stroke-width="1.2"></path>
+          <path d="M0 4L8 8L16 4L24 8L32 4L40 8L48 4L56 8L64 4L72 8L80 4L88 8L96 4L104 8L112 4L120 8L128 4" stroke="#B65F45" stroke-opacity="0.5" stroke-width="1"></path>
+        </svg>
+      </div>
+      <p class="font-body text-label-md text-on-surface-variant text-center" data-design-text-token="label-md">
+        PT Celebes Karya Mandiri • Makassar
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    function togglePasswordVisibility() {
+      const input = document.getElementById('password-input');
+      const icon = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+    function handleLogin() {
+      const notice = document.getElementById('login-notice');
+      notice.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

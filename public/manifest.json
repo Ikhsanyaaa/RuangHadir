@@ -1,0 +1,32 @@
+{
+    "name": "RuangHadir — Presensi Karyawan",
+    "short_name": "RuangHadir",
+    "description": "Presensi Karyawan Terintegrasi berbasis GPS dan swafoto",
+    "lang": "id",
+    "start_url": "/employee/dashboard",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#F5EFE5",
+    "theme_color": "#642F3B",
+    "icons": [
+        {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

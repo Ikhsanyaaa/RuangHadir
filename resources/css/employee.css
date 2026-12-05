@@ -1,0 +1,59 @@
+/* ============================================================
+   RuangHadir — Employee PWA layout helpers (mobile-first, 390px)
+   ============================================================ */
+
+.employee-shell {
+    @apply mx-auto flex min-h-screen w-full max-w-md flex-col pb-24;
+}
+
+.employee-main {
+    @apply flex flex-col gap-5 px-4;
+}
+
+/* Fixed bottom navigation ~72px */
+.bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 z-30 mx-auto max-w-md border-t border-outline-variant
+           bg-surface-container-lowest px-2 py-2;
+}
+.bottom-nav ul {
+    @apply grid grid-cols-5 items-end text-center;
+}
+.bottom-nav-item {
+    @apply flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-on-surface;
+}
+.bottom-nav-item[aria-current='page'] {
+    @apply text-primary;
+}
+.bottom-nav-fab {
+    @apply -mt-5 flex h-12 w-12 items-center justify-center rounded-full border-4 border-surface-container-lowest
+           bg-primary text-on-primary shadow-md;
+}
+
+/* Greeting header */
+.employee-header {
+    @apply flex items-center justify-between gap-3 px-4 pb-4 pt-6;
+}
+
+/* Status hero card on canvas */
+.status-hero {
+    @apply relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-soft;
+}
+
+/* Step progress pills (attendance flow) */
+.step-pill {
+    @apply flex items-center justify-center gap-1.5 rounded-md border bg-surface-container-lowest px-2 py-2
+           font-label text-label-md;
+}
+.step-pill-active { @apply border-primary text-on-surface; }
+.step-pill-idle { @apply border-outline-variant text-on-surface-variant; }
+
+/* Live clock banner */
+.clock-banner {
+    @apply relative flex items-center justify-between gap-4 overflow-hidden rounded-xl bg-primary p-5 text-on-primary shadow-sm;
+}
+
+/* Offline indicator */
+.offline-banner {
+    @apply fixed left-0 right-0 top-0 z-50 mx-auto flex max-w-md items-center justify-center gap-2
+           bg-error px-4 py-2 text-center font-label text-label-md text-on-error;
+}

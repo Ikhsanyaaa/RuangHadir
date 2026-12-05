@@ -1,0 +1,43 @@
+/* ============================================================
+   RuangHadir — Admin dashboard layout helpers (desktop-first)
+   ============================================================ */
+
+.admin-shell {
+    @apply flex min-h-screen flex-col lg:flex-row;
+}
+
+/* Persistent left sidebar ~256px (w-64) */
+.admin-sidebar {
+    @apply flex w-full shrink-0 flex-col justify-between border-b border-outline-variant
+           bg-surface-container-lowest lg:w-64 lg:border-b-0 lg:border-r;
+}
+
+.admin-main {
+    @apply flex max-w-7xl flex-1 flex-col gap-7 p-5 lg:p-8;
+}
+
+/* Stat card */
+.stat-card {
+    @apply flex h-full flex-col justify-between gap-2.5 rounded-lg border border-outline-variant
+           bg-surface-container-lowest p-4 shadow-soft;
+}
+.stat-icon {
+    @apply flex h-8 w-8 items-center justify-center rounded-md;
+}
+
+/* Chart card */
+.chart-card {
+    @apply flex flex-col justify-between gap-4 rounded-lg border border-outline-variant
+           bg-surface-container-lowest p-5 shadow-soft;
+}
+
+/* Data table wrapper */
+.table-wrap {
+    @apply w-full overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-lowest shadow-soft;
+}
+
+@media print {
+    .admin-sidebar, .no-print { display: none !important; }
+    .admin-main { @apply max-w-full p-0; }
+    body { background: #fff; }
+}

@@ -1,0 +1,125 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Enums\Role;
+use App\Http\Controllers\Controller;
+use App\Models\Department;
+use App\Models\Employee;
+use App\Models\Position;
+use App\Models\User;
+use App\Models\WorkLocation;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class EmployeeController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $search = $request->query('q');
+        $departmentId = $request->query('department_id');
+
+        $employees = Employee::with(['department', 'position', 'workLocation'])
+            ->when($search, fn ($q) => $q->where('full_name', 'like', "%{$search}%")
+                ->orWhere('employee_number', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%"))
+            ->when($departmentId, fn ($q) => $q->where('department_id', $departmentId))
+            ->orderBy('employee_number')
+            ->paginate(15)
+            ->withQueryString();
+
+        $departments = Department::orderBy('department_name')->get();
+
+        return view('admin.employees.index', compact('employees', 'departments', 'search', 'departmentId'));
+    }
+
+    public function create(): View
+    {
+        return view('admin.employees.form', [
+            'employee' => new Employee(['employment_status' => 'active']),
+            'departments' => Department::where('is_active', true)->get(),
+            'positions' => Position::where('is_active', true)->get(),
+            'locations' => WorkLocation::where('is_active', true)->get(),
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $this->validateData($request);
+
+        DB::transaction(function () use ($data) {
+            $employee = Employee::create($data);
+            User::create([
+                'name' => $employee->full_name,
+                'email' => $employee->email,
+                'employee_number' => $employee->employee_number,
+                'employee_id' => $employee->id,
+                'password' => 'password',
+                'role' => Role::Employee,
+                'is_active' => true,
+            ]);
+        });
+
+        return redirect()->route('admin.employees.index')->with('status', 'Karyawan berhasil ditambahkan. Akun login awal menggunakan kata sandi "password".');
+    }
+
+    public function show(Employee $employee): View
+    {
+        $employee->load(['department', 'position', 'workLocation', 'user']);
+        $attendances = $employee->attendances()->with('schedule.shift')->orderByDesc('work_date')->limit(10)->get();
+        $leaveRequests = $employee->leaveRequests()->orderByDesc('created_at')->get();
+
+        return view('admin.employees.show', compact('employee', 'attendances', 'leaveRequests'));
+    }
+
+    public function edit(Employee $employee): View
+    {
+        return view('admin.employees.form', [
+            'employee' => $employee,
+            'departments' => Department::where('is_active', true)->get(),
+            'positions' => Position::where('is_active', true)->get(),
+            'locations' => WorkLocation::where('is_active', true)->get(),
+        ]);
+    }
+
+    public function update(Request $request, Employee $employee): RedirectResponse
+    {
+        $employee->update($this->validateData($request, $employee));
+
+        return redirect()->route('admin.employees.index')->with('status', 'Data karyawan berhasil diperbarui.');
+    }
+
+    public function destroy(Employee $employee): RedirectResponse
+    {
+        DB::transaction(function () use ($employee) {
+            $employee->update(['employment_status' => 'inactive']);
+            User::where('employee_id', $employee->id)->update(['is_active' => false]);
+        });
+
+        return back()->with('status', 'Karyawan dinonaktifkan.');
+    }
+
+    private function validateData(Request $request, ?Employee $employee = null): array
+    {
+        $numberRule = ['required', 'string', 'max:50', 'unique:employees,employee_number'];
+        $emailRule = ['required', 'email', 'max:150', 'unique:employees,email'];
+        if ($employee) {
+            $numberRule[] = \Illuminate\Validation\Rule::unique('employees', 'employee_number')->ignore($employee->id);
+            $emailRule[] = \Illuminate\Validation\Rule::unique('employees', 'email')->ignore($employee->id);
+        }
+
+        return $request->validate([
+            'employee_number' => $numberRule,
+            'full_name' => ['required', 'string', 'max:100'],
+            'email' => $emailRule,
+            'phone' => ['nullable', 'string', 'max:30'],
+            'department_id' => ['nullable', 'exists:departments,id'],
+            'position_id' => ['nullable', 'exists:positions,id'],
+            'work_location_id' => ['nullable', 'exists:work_locations,id'],
+            'join_date' => ['nullable', 'date'],
+            'employment_status' => ['required', 'in:active,inactive'],
+        ]);
+    }
+}

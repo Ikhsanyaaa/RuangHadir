@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absensi Masuk — RuangHadir</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-cream': '#F5EFE5',
+        'ivory-white': '#FFFCF7',
+        'heritage-maroon': '#642F3B',
+        'terracotta': '#B65F45',
+        'sand-beige': '#D8B99D',
+        'olive-sage': '#747A62',
+        'charcoal-brown': '#342D2B',
+        'muted-gray': '#89817A',
+        'primary': '#642F3B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#51202C',
+        'secondary': '#97472F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#5B1A06',
+        'surface': '#F5EFE5',
+        'surface-container-low': '#FBEEEA',
+        'surface-container-lowest': '#FFFCF7',
+        'surface-container': '#EDE0DC',
+        'on-surface': '#342D2B',
+        'on-surface-variant': '#655C5A',
+        'outline': '#89817A',
+        'outline-variant': '#D8B99D',
+        'success': '#434934',
+        'on-success': '#FFFFFF',
+        'success-container': '#EEF4D6',
+        'on-success-container': '#2D331F',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="px-4 pt-6 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <a href="../mobile-dashboard/BerandaKaryawan.html" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Absensi Masuk</h1>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Shift Pagi • 08:00 – 17:00 WITA</span>
+        </div>
+      </div>
+
+      <!-- Interactive Preview Toggle for Geofence Valid vs Error State -->
+      <button type="button" id="toggle-gps-mode" onclick="toggleGpsState()" class="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface-variant hover:border-primary">
+        <span id="gps-mode-label" data-design-text-token="label-md">Simulasi: Luar Radius</span>
+      </button>
+    </header>
+
+    <main class="px-4 flex flex-col gap-4">
+
+      <!-- Live Clock Banner -->
+      <section class="bg-primary text-on-primary rounded-xl p-5 shadow-sm flex items-center justify-between gap-4 relative overflow-hidden">
+        <!-- Subtle Lipa Sabbe Geometric Watermark -->
+        <div aria-hidden="true" class="pointer-events-none absolute -right-4 -bottom-6 w-36 h-36 opacity-15 text-outline-variant">
+          <svg viewBox="0 0 120 120" fill="none" class="w-full h-full">
+            <path d="M60 10L110 60L60 110L10 60L60 10Z" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M60 28L92 60L60 92L28 60L60 28Z" stroke="#B65F45" stroke-width="1.2"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-1 relative z-10">
+          <span class="font-label text-label-md text-primary-container" data-design-text-token="label-md">Waktu Server Terkini</span>
+          <div id="live-clock" class="font-mono text-mono-lg tabular-nums tracking-tight" data-design-text-token="mono-lg">07:54:18 WITA</div>
+          <span class="font-body text-body-md text-primary-container" data-design-text-token="body-md">Senin, 5 Desember 2026</span>
+        </div>
+        <div class="w-12 h-12 rounded-full bg-terracotta/30 border border-outline-variant/40 flex items-center justify-center shrink-0 relative z-10">
+          <span class="material-symbols-outlined" style="font-size: 26px;" aria-hidden="true">schedule</span>
+        </div>
+      </section>
+
+      <!-- Step Progress Indicator (1. Lokasi -> 2. Swafoto -> 3. Kirim) -->
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="bg-surface-container-lowest border border-primary rounded-md px-2 py-2 flex items-center justify-center gap-1.5">
+          <span id="step1-icon" class="material-symbols-outlined text-success" style="font-size: 16px;">check_circle</span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">1. Lokasi</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-primary rounded-md px-2 py-2 flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-success" style="font-size: 16px;">check_circle</span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">2. Swafoto</span>
+        </div>
+        <div id="step3-pill" class="bg-surface-container-lowest border border-outline-variant rounded-md px-2 py-2 flex items-center justify-center gap-1.5">
+          <span id="step3-icon" class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">radio_button_unchecked</span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">3. Kirim</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: GPS Location Verification Card -->
+      <article id="gps-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 shadow-sm flex flex-col gap-3">
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary" style="font-size: 20px;" aria-hidden="true">my_location</span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">1. Verifikasi Lokasi GPS</h2>
+          </div>
+          <span id="gps-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="gps-status-text" data-design-text-token="label-md">Dalam Radius</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-1.5 bg-surface rounded-md p-3.5 border border-outline-variant/70">
+          <span id="gps-address" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            Kantor Pusat • Jl. Sam Ratulangi No. 48, Makassar
+          </span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="gps-coords" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+              -5.147665, 119.415210
+            </span>
+            <span id="gps-accuracy" class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">
+              Akurasi ±8 m • Jarak 32 m / 100 m
+            </span>
+          </div>
+        </div>
+
+        <!-- Error Banner (Hidden by default, shown when outside radius) -->
+        <div id="gps-error-alert" class="hidden rounded-md bg-error-container text-on-error-container p-3 flex items-start gap-2.5" role="alert">
+          <span class="material-symbols-outlined shrink-0 mt-0.5" style="font-size: 18px;">location_off</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Lokasi di luar radius kantor (148 m)</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">
+              Anda harus berada dalam radius maksimal 100 m atau akurasi GPS ≤ 30 m untuk mengirim absensi.
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2: Selfie Capture & Preview Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 shadow-sm flex flex-col gap-3">
+        <header class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary" style="font-size: 20px;" aria-hidden="true">photo_camera</span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">2. Pratinjau Swafoto</h2>
+          </div>
+          <button type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md">Ambil Ulang</span>
+          </button>
+        </header>
+
+        <div class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container aspect-[16/10]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDH2j0hCJE0aEO6d0KvF8_nAHoOgyOd10_8tZ1P3FIZ5MI-UINFeafv5Yf8UyQQv6f8QlXj3Us5FTQJOzIv3Pu6YXRR9xDErqKWXXpo3fWTGd-D4HF2BWrjt0GtEp24mmzijSdbCkCmDVRXXNvYVvsISc7O4KkhDWfi0SLuCPfZkGEt_Og4SAn5DPHuiJNk6WJaxSRE10KEMAdCj5KQ3lgUicXqMec9N7hUcprnP07L2RuNsAA" alt="Pratinjau swafoto verifikasi kehadiran Andi Pratama" class="w-full h-full object-cover">
+          <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-surface-container-lowest/95 border border-outline-variant rounded-md px-3 py-2 flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Wajah terdeteksi jelas</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">07:54 WITA</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 3: Submit & Server Confirmation Notice -->
+      <section class="flex flex-col gap-2.5">
+        <button id="submit-attendance-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="submitAttendance()" class="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 active:scale-[0.99] transition-opacity duration-state-change ease-state-change disabled:opacity-45 disabled:cursor-not-allowed">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">cloud_upload</span>
+          <span id="submit-btn-text" data-design-text-token="label-lg">Kirim Absensi Masuk</span>
+        </button>
+
+        <p id="server-note" class="font-body text-label-md text-on-surface-variant text-center text-pretty" data-design-text-token="label-md">
+          Kehadiran baru tercatat resmi setelah server mengonfirmasi data lokasi dan swafoto Anda.
+        </p>
+
+        <!-- Server Confirmation Banner -->
+        <div id="submit-success" class="hidden rounded-lg bg-success-container text-on-success-container border border-success/30 p-4 flex items-start gap-3" role="status">
+          <span class="material-symbols-outlined shrink-0 mt-0.5" style="font-size: 22px;">verified</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-headline text-title-md" data-design-text-token="title-md">Absensi Masuk Dikonfirmasi Server</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">
+              Tercatat pada 07:54:18 WITA di Kantor Pusat Makassar. Selamat bekerja!
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Identical Shell, Absensi Active) -->
+    <nav aria-label="Navigasi utama karyawan" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-surface-container-lowest border-t border-outline-variant px-2 py-2 z-30">
+      <ul class="grid grid-cols-5 items-end text-center">
+        <li>
+          <a href="../mobile-dashboard/BerandaKaryawan.html" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 22px;">home</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Beranda</span>
+          </a>
+        </li>
+        <li>
+          <a href="#riwayat" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 22px;">calendar_month</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Riwayat</span>
+          </a>
+        </li>
+        <li class="flex justify-center">
+          <a href="#" aria-current="page" class="flex flex-col items-center -mt-5">
+            <span class="w-12 h-12 rounded-full bg-primary text-on-primary shadow-md flex items-center justify-center border-4 border-surface-container-lowest">
+              <span class="material-symbols-outlined" style="font-size: 24px; font-variation-settings: &#39;FILL&#39; 1;">fingerprint</span>
+            </span>
+            <span class="font-label text-label-md text-primary mt-0.5" data-design-text-token="label-md">Absensi</span>
+          </a>
+        </li>
+        <li>
+          <a href="#jadwal" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 22px;">schedule</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Jadwal</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profil" class="flex flex-col items-center gap-1 py-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined" style="font-size: 22px;">person</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Profil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let outsideRadius = false;
+    function toggleGpsState() {
+      outsideRadius = !outsideRadius;
+      const badge = document.getElementById('gps-status-badge');
+      const statusText = document.getElementById('gps-status-text');
+      const accuracy = document.getElementById('gps-accuracy');
+      const errorAlert = document.getElementById('gps-error-alert');
+      const submitBtn = document.getElementById('submit-attendance-btn');
+      const modeLabel = document.getElementById('gps-mode-label');
+      const step1Icon = document.getElementById('step1-icon');
+
+      if (outsideRadius) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md';
+        statusText.textContent = 'Di Luar Radius';
+        accuracy.className = 'font-label text-label-md text-error tabular-nums';
+        accuracy.textContent = 'Akurasi ±45 m • Jarak 148 m / 100 m';
+        errorAlert.classList.remove('hidden');
+        submitBtn.disabled = true;
+        modeLabel.textContent = 'Simulasi: Dalam Radius';
+        step1Icon.textContent = 'error';
+        step1Icon.className = 'material-symbols-outlined text-error';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+        statusText.textContent = 'Dalam Radius';
+        accuracy.className = 'font-label text-label-md text-success tabular-nums';
+        accuracy.textContent = 'Akurasi ±8 m • Jarak 32 m / 100 m';
+        errorAlert.classList.add('hidden');
+        submitBtn.disabled = false;
+        modeLabel.textContent = 'Simulasi: Luar Radius';
+        step1Icon.textContent = 'check_circle';
+        step1Icon.className = 'material-symbols-outlined text-success';
+      }
+    }
+
+    function submitAttendance() {
+      const btn = document.getElementById('submit-attendance-btn');
+      const btnText = document.getElementById('submit-btn-text');
+      const success = document.getElementById('submit-success');
+      const step3Pill = document.getElementById('step3-pill');
+      const step3Icon = document.getElementById('step3-icon');
+
+      btn.disabled = true;
+      btnText.textContent = 'Mengonfirmasi ke Server...';
+      setTimeout(() => {
+        btnText.textContent = 'Absensi Masuk Tercatat';
+        success.classList.remove('hidden');
+        step3Pill.className = 'bg-surface-container-lowest border border-primary rounded-md px-2 py-2 flex items-center justify-center gap-1.5';
+        step3Icon.textContent = 'check_circle';
+        step3Icon.className = 'material-symbols-outlined text-success';
+      }, 450);
+    }
+  </script>
+
+
+</body></html>

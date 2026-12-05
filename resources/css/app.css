@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@import './design-tokens.css';
+@import './components.css';
+@import './employee.css';
+@import './admin.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+/* Base body */
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        @apply bg-surface font-body text-on-surface antialiased;
+    }
+    h1, h2, h3, h4 {
+        @apply font-headline;
+    }
+}
