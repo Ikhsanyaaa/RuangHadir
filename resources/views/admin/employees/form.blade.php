@@ -20,6 +20,16 @@
         <label class="flex flex-col gap-1.5"><span class="field-label">Tanggal Bergabung</span><input type="date" name="join_date" value="{{ old('join_date', $employee->join_date?->toDateString()) }}" class="input"></label>
         <label class="flex flex-col gap-1.5"><span class="field-label">Status</span><select name="employment_status" class="select"><option value="active" @selected(old('employment_status', $employee->employment_status) === 'active')>Aktif</option><option value="inactive" @selected(old('employment_status', $employee->employment_status) === 'inactive')>Nonaktif</option></select></label>
     </div>
+    <div class="rounded-lg border border-outline-variant bg-surface/40 p-4 flex flex-col gap-4">
+        <div class="flex flex-col gap-0.5">
+            <span class="field-label">Akun Login</span>
+            <span class="field-hint">{{ $employee->exists ? 'Kosongkan untuk tidak mengubah kata sandi. Kata sandi tersimpan sebagai hash dan tidak dapat ditampilkan kembali — tetapkan kata sandi baru bila lupa. Email akun mengikuti email karyawan.' : 'Akun login dibuat otomatis. Isi kata sandi (min. 8 karakter) atau biarkan kosong untuk memakai kata sandi default "password". Kata sandi disimpan sebagai hash dan tidak dapat ditampilkan kembali.' }}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5"><span class="field-label">Kata Sandi {{ $employee->exists ? '(opsional)' : '' }}</span><input type="password" name="password" class="input" autocomplete="new-password" placeholder="Min. 8 karakter"></label>
+            <label class="flex flex-col gap-1.5"><span class="field-label">Ulangi Kata Sandi</span><input type="password" name="password_confirmation" class="input" autocomplete="new-password" placeholder="Ulangi kata sandi"></label>
+        </div>
+    </div>
     <div class="flex gap-3"><button class="btn btn-primary">Simpan</button><a href="{{ route('admin.employees.index') }}" class="btn btn-outline">Batal</a></div>
 </form>
 @endsection

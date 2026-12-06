@@ -15,6 +15,11 @@
         </div>
     @endif
 
+    <div class="alert alert-info" role="note">
+        <span class="material-symbols-outlined shrink-0" style="font-size: 18px;">info</span>
+        <span>Keterlambatan dicatat otomatis saat absen masuk melewati toleransi shift. Gunakan formulir berikut untuk mengajukan <strong>Cuti, Sakit, atau Izin</strong>.</span>
+    </div>
+
     {{-- New request --}}
     <form method="POST" action="{{ route('employee.leave.store') }}" enctype="multipart/form-data" class="card p-5 flex flex-col gap-4">
         @csrf

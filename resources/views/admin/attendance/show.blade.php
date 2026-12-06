@@ -32,6 +32,35 @@
             </div>
         </article>
 
+        @php
+            $office = $attendance->schedule?->workLocation;
+            $pointMarkers = array_values(array_filter([
+                $attendance->check_in_latitude !== null && $attendance->check_in_longitude !== null
+                    ? ['lat' => $attendance->check_in_latitude, 'lng' => $attendance->check_in_longitude, 'title' => 'Absen Masuk', 'color' => '#1A73E8']
+                    : null,
+                $attendance->check_out_latitude !== null && $attendance->check_out_longitude !== null
+                    ? ['lat' => $attendance->check_out_latitude, 'lng' => $attendance->check_out_longitude, 'title' => 'Absen Keluar', 'color' => '#1E8E3E']
+                    : null,
+            ]));
+        @endphp
+        @if($office)
+            <article class="card p-5 flex flex-col gap-2">
+                <h2 class="font-headline text-title-md text-on-surface">Lokasi Kehadiran</h2>
+                <x-ui.google-map
+                    :lat="$office->latitude"
+                    :lng="$office->longitude"
+                    :markers="$pointMarkers"
+                    :radius="$office->allowed_radius_meters"
+                    :title="$office->location_name"
+                    height="260px" />
+                <div class="flex flex-wrap gap-4 font-label text-label-md text-on-surface-variant">
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#642F3B"></span>Kantor</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#1A73E8"></span>Absen Masuk</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#1E8E3E"></span>Absen Keluar</span>
+                </div>
+            </article>
+        @endif
+
         <article class="card p-5">
             <h2 class="font-headline text-title-md text-on-surface mb-2">Riwayat Event</h2>
             <ul class="divide-y divide-outline-variant/60">

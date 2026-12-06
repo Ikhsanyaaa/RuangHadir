@@ -14,3 +14,14 @@
 </style>
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 @stack('head')
+@php($gmapsKey = config('services.google_maps.key'))
+@if($gmapsKey)
+    <script>
+        window.__ruangHadirMapsReady = false;
+        window.initRuangHadirMaps = function () {
+            window.__ruangHadirMapsReady = true;
+            window.dispatchEvent(new Event('ruanghadir-maps-ready'));
+        };
+    </script>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ $gmapsKey }}&callback=initRuangHadirMaps&loading=async&async" defer></script>
+@endif

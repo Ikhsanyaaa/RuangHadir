@@ -73,8 +73,26 @@ Suite menggunakan SQLite in-memory (lihat `phpunit.xml`).
 php artisan schedule:work
 ```
 
+## Google Maps (opsional)
+
+Fitur lokasi (lokasi kantor & posisi karyawan) menampilkan peta bila kunci API
+diisi. Tanpa kunci, peta menampilkan fallback koordinat.
+
+```env
+GOOGLE_MAPS_API_KEY=
+GOOGLE_MAPS_MAP_ID=
+```
+
+- Aktifkan **Maps JavaScript API** di Google Cloud Console (Geocoding API hanya
+  bila diperlukan).
+- Batasi kunci berdasarkan **HTTP referrer** (domain aplikasi) dan **API** yang
+  digunakan. Jangan commit kunci ke repositori.
+- Posisi karyawan diambil dari geolokasi browser/perangkat (dengan persetujuan);
+  Google Maps hanya menyediakan peta. Validasi jarak/geofence dilakukan di backend.
+
 ## Dokumentasi Lanjutan
 
+- [docs/ACCESS_MATRIX.md](docs/ACCESS_MATRIX.md) — matriks hak akses.
 - [DATABASE.md](DATABASE.md) — skema database.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — struktur aplikasi.
 - [ATTENDANCE_RULES.md](ATTENDANCE_RULES.md) — aturan absensi.

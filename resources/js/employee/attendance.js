@@ -103,6 +103,11 @@ async function initAttendance() {
                     gpsAccuracy.className = 'font-label text-label-md tabular-nums ' + (withinRadius && accuracyOk ? 'text-success' : 'text-error');
                 }
 
+                // Show employee position + accuracy on the map (if Maps is available)
+                if (window.RuangHadirMaps && typeof window.RuangHadirMaps.setEmployeePosition === 'function') {
+                    window.RuangHadirMaps.setEmployeePosition(state.coords, state.lng, state.accuracy);
+                }
+
                 if (withinRadius && accuracyOk) {
                     if (gpsBadge) { gpsBadge.className = 'badge badge-success'; gpsStatusText.textContent = 'Dalam Radius'; }
                     if (gpsError) gpsError.classList.add('hidden');

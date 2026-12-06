@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'google_maps' => [
+        // Browser (JavaScript) Maps API key. Restrict by HTTP referrer + APIs.
+        'key' => env('GOOGLE_MAPS_API_KEY'),
+        // Optional Map ID for advanced styling; falls back to default styling.
+        'map_id' => env('GOOGLE_MAPS_MAP_ID'),
+    ],
+
 ];

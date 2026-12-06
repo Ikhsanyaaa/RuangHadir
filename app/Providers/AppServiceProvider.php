@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use App\Services\Storage\LocalPrivatePhotoStorage;
 use App\Services\Storage\PhotoStorageInterface;
+use App\Support\RolePermissions;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        foreach (RolePermissions::abilities() as $ability) {
+            Gate::define($ability, fn (User $user): bool => RolePermissions::allows($user->role, $ability));
+        }
     }
 }

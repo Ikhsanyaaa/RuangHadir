@@ -37,6 +37,8 @@ class EmployeeController extends Controller
 
     public function create(): View
     {
+        $this->authorize('manageEmployees');
+
         return view('admin.employees.form', [
             'employee' => new Employee(['employment_status' => 'active']),
             'departments' => Department::where('is_active', true)->get(),
@@ -47,22 +49,25 @@ class EmployeeController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $this->validateData($request);
+        $this->authorize('manageEmployees');
 
-        DB::transaction(function () use ($data) {
+        $data = $this->validateData($request);
+        $password = $request->input('password') ?: 'password';
+
+        DB::transaction(function () use ($data, $password) {
             $employee = Employee::create($data);
             User::create([
                 'name' => $employee->full_name,
                 'email' => $employee->email,
                 'employee_number' => $employee->employee_number,
                 'employee_id' => $employee->id,
-                'password' => 'password',
+                'password' => $password,
                 'role' => Role::Employee,
                 'is_active' => true,
             ]);
         });
 
-        return redirect()->route('admin.employees.index')->with('status', 'Karyawan berhasil ditambahkan. Akun login awal menggunakan kata sandi "password".');
+        return redirect()->route('admin.employees.index')->with('status', "Karyawan berhasil ditambahkan. Kata sandi akun: {$password}");
     }
 
     public function show(Employee $employee): View
@@ -76,6 +81,8 @@ class EmployeeController extends Controller
 
     public function edit(Employee $employee): View
     {
+        $this->authorize('manageEmployees');
+
         return view('admin.employees.form', [
             'employee' => $employee,
             'departments' => Department::where('is_active', true)->get(),
@@ -86,13 +93,32 @@ class EmployeeController extends Controller
 
     public function update(Request $request, Employee $employee): RedirectResponse
     {
+        $this->authorize('manageEmployees');
+
         $employee->update($this->validateData($request, $employee));
 
-        return redirect()->route('admin.employees.index')->with('status', 'Data karyawan berhasil diperbarui.');
+        // Keep the linked login account in sync (email + optional password reset).
+        $password = $request->input('password');
+        User::where('employee_id', $employee->id)->get()->each(function (User $user) use ($employee, $password) {
+            $user->email = $employee->email;
+            if (! empty($password)) {
+                $user->password = $password;
+            }
+            $user->save();
+        });
+
+        $message = 'Data karyawan berhasil diperbarui.';
+        if (! empty($password)) {
+            $message .= " Kata sandi akun: {$password}";
+        }
+
+        return redirect()->route('admin.employees.index')->with('status', $message);
     }
 
     public function destroy(Employee $employee): RedirectResponse
     {
+        $this->authorize('manageEmployees');
+
         DB::transaction(function () use ($employee) {
             $employee->update(['employment_status' => 'inactive']);
             User::where('employee_id', $employee->id)->update(['is_active' => false]);
@@ -103,11 +129,14 @@ class EmployeeController extends Controller
 
     private function validateData(Request $request, ?Employee $employee = null): array
     {
-        $numberRule = ['required', 'string', 'max:50', 'unique:employees,employee_number'];
-        $emailRule = ['required', 'email', 'max:150', 'unique:employees,email'];
+        $numberRule = ['required', 'string', 'max:50'];
+        $emailRule = ['required', 'email', 'max:150'];
         if ($employee) {
             $numberRule[] = \Illuminate\Validation\Rule::unique('employees', 'employee_number')->ignore($employee->id);
             $emailRule[] = \Illuminate\Validation\Rule::unique('employees', 'email')->ignore($employee->id);
+        } else {
+            $numberRule[] = 'unique:employees,employee_number';
+            $emailRule[] = 'unique:employees,email';
         }
 
         return $request->validate([
@@ -120,6 +149,7 @@ class EmployeeController extends Controller
             'work_location_id' => ['nullable', 'exists:work_locations,id'],
             'join_date' => ['nullable', 'date'],
             'employment_status' => ['required', 'in:active,inactive'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
     }
 }

@@ -58,6 +58,8 @@ class AttendanceAdminController extends Controller
 
     public function correct(Request $request, Attendance $attendance): RedirectResponse
     {
+        $this->authorize('correctAttendance');
+
         $data = $request->validate([
             'reason' => ['required', 'string', 'max:500'],
             'check_in_at' => ['nullable', 'date'],

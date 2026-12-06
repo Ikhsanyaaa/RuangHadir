@@ -29,7 +29,24 @@ class AttendanceController extends Controller
             ->sortByDesc(fn ($s) => $s->start_at)
             ->first(fn ($s) => $now->between($s->start_at->copy()->subMinutes($s->shift->checkin_open_minutes), $s->end_at));
 
-        return view('employee.attendance', compact('employee', 'type', 'schedule', 'now'));
+        // When no shift is currently open, find the next upcoming shift so we
+        // can tell the employee when check-in opens instead of a dead end.
+        $upcoming = null;
+        $opensAt = null;
+        if (! $schedule) {
+            $upcoming = EmployeeSchedule::with(['shift', 'workLocation'])
+                ->where('employee_id', $employee->id)
+                ->where('schedule_status', ScheduleStatus::Scheduled)
+                ->whereDate('work_date', '>=', $now->toDateString())
+                ->orderBy('start_at')
+                ->first();
+
+            if ($upcoming) {
+                $opensAt = $upcoming->start_at->copy()->subMinutes($upcoming->shift->checkin_open_minutes);
+            }
+        }
+
+        return view('employee.attendance', compact('employee', 'type', 'schedule', 'now', 'upcoming', 'opensAt'));
     }
 
     public function checkIn(Request $request): JsonResponse

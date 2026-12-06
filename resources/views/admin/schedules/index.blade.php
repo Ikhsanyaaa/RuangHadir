@@ -6,7 +6,12 @@
 
 <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
     <div class="xl:col-span-3 card p-5">
-        <div id="calendar" class="min-h-[520px]"></div>
+        <div id="calendar" class="min-h-[520px]">
+            <p class="p-6 text-center text-on-surface-variant font-body text-body-md">Memuat kalender…</p>
+        </div>
+        @if(empty($events))
+            <p class="mt-2 text-center text-on-surface-variant font-body text-label-md">Belum ada jadwal pada {{ $month }}. Tambahkan jadwal melalui formulir di samping.</p>
+        @endif
     </div>
 
     <div class="flex flex-col gap-4">

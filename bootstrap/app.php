@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Trust reverse proxies (e.g. Cloudflare tunnel, Nginx) so Laravel
+        // honours X-Forwarded-Proto and generates HTTPS asset/redirect URLs.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
             'employee' => \App\Http\Middleware\EnsureUserIsEmployee::class,

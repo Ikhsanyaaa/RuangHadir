@@ -26,9 +26,26 @@
     @if(! $schedule || ! $location)
         <div class="empty-state">
             <span class="material-symbols-outlined text-outline" style="font-size: 32px;">event_busy</span>
-            <p class="font-headline text-title-md text-on-surface">Tidak ada jadwal kerja aktif</p>
-            <p class="font-body text-body-md text-on-surface-variant">Anda tidak memiliki jadwal yang berlaku saat ini. Hubungi HRD jika ini keliru.</p>
-            <a href="{{ route('employee.dashboard') }}" class="btn btn-outline btn-sm mt-2">Kembali ke Beranda</a>
+            @if($upcoming)
+                <p class="font-headline text-title-md text-on-surface">Belum waktunya absen</p>
+                <p class="font-body text-body-md text-on-surface-variant">
+                    Jadwal berikutnya: <span class="font-label text-label-lg text-on-surface">{{ $upcoming->shift?->shift_name }}</span>
+                    ({{ $upcoming->shift?->time_range ?? '--:-- – --:--' }} WITA).
+                </p>
+                @if($opensAt && $opensAt->greaterThan($now))
+                    <p class="font-body text-body-md text-on-surface-variant">
+                        Absen masuk dibuka pukul <span class="font-label text-label-lg text-primary">{{ $opensAt->translatedFormat('H:i') }} WITA</span>
+                        pada {{ $upcoming->work_date->translatedFormat('l, j F Y') }}.
+                    </p>
+                @else
+                    <p class="font-body text-body-md text-on-surface-variant">Silakan buka halaman ini kembali saat jadwal berlangsung.</p>
+                @endif
+                <a href="{{ route('employee.dashboard') }}" class="btn btn-outline btn-sm mt-2">Kembali ke Beranda</a>
+            @else
+                <p class="font-headline text-title-md text-on-surface">Tidak ada jadwal kerja aktif</p>
+                <p class="font-body text-body-md text-on-surface-variant">Anda tidak memiliki jadwal yang berlaku saat ini. Hubungi HRD jika ini keliru.</p>
+                <a href="{{ route('employee.dashboard') }}" class="btn btn-outline btn-sm mt-2">Kembali ke Beranda</a>
+            @endif
         </div>
     @else
         <div id="attendance-app"
@@ -102,6 +119,15 @@
                         <span class="font-label text-label-md" data-gps-error-text>Gagal memverifikasi lokasi.</span>
                     </div>
                 </div>
+
+                <x-ui.google-map
+                    id="attendance-map"
+                    :lat="$location->latitude"
+                    :lng="$location->longitude"
+                    :radius="$location->allowed_radius_meters"
+                    :title="$location->location_name"
+                    height="180px" />
+                <p class="font-body text-label-md text-on-surface-variant">Peta menampilkan lokasi kantor (panah) dan posisi Anda (biru) setelah lokasi diverifikasi. Akurasi ditampilkan sebagai lingkaran biru.</p>
 
                 <button type="button" id="gps-fetch-btn" class="btn btn-outline btn-block">
                     <span class="material-symbols-outlined" style="font-size: 18px;">my_location</span>

@@ -6,10 +6,11 @@
     @apply flex min-h-screen flex-col lg:flex-row;
 }
 
-/* Persistent left sidebar ~256px (w-64) */
+/* Persistent left sidebar ~256px (w-64); sticky + scrollable on desktop */
 .admin-sidebar {
     @apply flex w-full shrink-0 flex-col justify-between border-b border-outline-variant
-           bg-surface-container-lowest lg:w-64 lg:border-b-0 lg:border-r;
+           bg-surface-container-lowest lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:overflow-y-auto
+           lg:border-b-0 lg:border-r;
 }
 
 .admin-main {

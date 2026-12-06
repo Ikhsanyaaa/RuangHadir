@@ -4,6 +4,8 @@ import { Calendar } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import './employee/attendance';
+import './maps';
+import './ui';
 
 // Expose libraries globally for Blade page scripts
 window.Swal = Swal;

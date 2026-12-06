@@ -192,6 +192,41 @@ class AttendanceTest extends TestCase
         $this->assertEquals(AttendanceStatus::Absent, $attendance->attendance_status);
     }
 
+    public function test_employee_attendance_page_renders_map(): void
+    {
+        $employee = $this->makeEmployee();
+        $user = $this->makeUser($employee);
+        $this->activeSchedule($employee);
+
+        $this->actingAs($user)
+            ->get('/employee/attendance?type=check_in')
+            ->assertOk()
+            ->assertSee('data-map', false);
+    }
+
+    public function test_admin_attendance_show_renders_map(): void
+    {
+        $employee = $this->makeEmployee();
+        $location = $this->makeLocation();
+        $shift = $this->makeShift();
+        $schedule = $this->makeSchedule($employee, $shift, $location, now()->copy()->subHours(9), now()->copy()->subHour(), now()->toDateString());
+        $attendance = Attendance::create([
+            'employee_id' => $employee->id,
+            'schedule_id' => $schedule->id,
+            'work_date' => now()->toDateString(),
+            'check_in_at' => now()->copy()->subHours(9),
+            'check_in_latitude' => $location->latitude,
+            'check_in_longitude' => $location->longitude,
+            'attendance_status' => AttendanceStatus::Present,
+        ]);
+        $admin = $this->makeAdmin(Role::Hrd);
+
+        $this->actingAs($admin)
+            ->get("/admin/attendance/{$attendance->id}")
+            ->assertOk()
+            ->assertSee('data-map', false);
+    }
+
     public function test_attendance_correction_writes_audit_log(): void
     {
         $employee = $this->makeEmployee();

@@ -5,6 +5,27 @@
     <a href="{{ route('admin.locations.create') }}" class="btn btn-primary"><span class="material-symbols-outlined" style="font-size: 18px;">add</span>Tambah Lokasi</a>
 </x-admin.page-header>
 <x-admin.flash />
+@php
+    $activeLocations = $locations->where('is_active', true);
+    $mapMarkers = $activeLocations->map(fn ($l) => [
+        'lat' => $l->latitude,
+        'lng' => $l->longitude,
+        'title' => $l->location_name,
+        'color' => '#642F3B',
+    ])->values()->all();
+    $mapCenter = $activeLocations->first();
+@endphp
+@if($mapCenter)
+    <div class="mb-4">
+        <x-ui.google-map
+            :lat="$mapCenter->latitude"
+            :lng="$mapCenter->longitude"
+            :markers="$mapMarkers"
+            :radius="$mapCenter->allowed_radius_meters"
+            :title="$mapCenter->location_name"
+            height="280px" />
+    </div>
+@endif
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
     @forelse($locations as $l)
         <article class="card overflow-hidden flex flex-col">

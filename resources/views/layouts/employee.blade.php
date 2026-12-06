@@ -4,7 +4,8 @@
     @include('partials.head')
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
-    <div class="employee-shell">
+    @include('partials.app-loader')
+    <div class="employee-shell page-transition">
         @yield('content')
     </div>
 

@@ -35,10 +35,15 @@
             <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">{{ $employee->employee_number }} • {{ $employee->position?->position_name ?? 'Karyawan' }}</span>
         </div>
     </div>
-    <a href="{{ route('employee.notifications') }}" aria-label="Notifikasi" class="btn-icon relative">
-        <span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
-        @if($unread > 0)<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>@endif
-    </a>
+    <div class="flex items-center gap-2">
+        <a href="{{ route('employee.leave.index') }}" class="btn btn-outline btn-sm">
+            <span class="material-symbols-outlined" style="font-size: 18px;">event_note</span><span>Cuti/Izin</span>
+        </a>
+        <a href="{{ route('employee.notifications') }}" aria-label="Notifikasi" class="btn-icon relative">
+            <span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+            @if($unread > 0)<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span>@endif
+        </a>
+    </div>
 </header>
 
 <main class="employee-main">
@@ -112,11 +117,11 @@
                 <span class="font-headline text-headline-lg-mobile text-secondary tabular-nums">{{ $summary['late'] }}</span>
                 <span class="font-body text-label-md text-on-surface-variant">{{ $summary['late_minutes'] }} menit total</span>
             </article>
-            <article class="card p-3.5 flex flex-col gap-1 h-full">
+            <a href="{{ route('employee.leave.index') }}" class="card p-3.5 flex flex-col gap-1 h-full transition-colors hover:border-primary">
                 <span class="font-label text-label-md text-on-surface-variant">Izin / Cuti</span>
                 <span class="font-headline text-headline-lg-mobile text-primary tabular-nums">{{ $summary['leave'] }}</span>
                 <span class="font-body text-label-md text-on-surface-variant">Sisa cuti: {{ max(0, $leaveBalance - $summary['leave']) }}</span>
-            </article>
+            </a>
         </div>
     </section>
 

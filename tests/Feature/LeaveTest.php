@@ -68,6 +68,66 @@ class LeaveTest extends TestCase
         $this->assertEquals(ApprovalStatus::Rejected, $request->refresh()->approval_status);
     }
 
+    public function test_employee_can_view_leave_page(): void
+    {
+        $employee = $this->makeEmployee();
+        $user = $this->makeUser($employee);
+
+        $this->actingAs($user)->get('/employee/leave-requests')->assertOk();
+    }
+
+    public function test_submitting_leave_notifies_all_admins(): void
+    {
+        $employee = $this->makeEmployee();
+        $user = $this->makeUser($employee);
+        $superAdmin = $this->makeAdmin(Role::SuperAdmin);
+        $hrd = $this->makeAdmin(Role::Hrd);
+        $supervisor = $this->makeAdmin(Role::Supervisor);
+
+        $this->actingAs($user)->post('/employee/leave-requests', [
+            'leave_type' => 'cuti',
+            'start_date' => now()->addDay()->toDateString(),
+            'end_date' => now()->addDays(2)->toDateString(),
+            'reason' => 'Keperluan keluarga',
+        ])->assertRedirect();
+
+        foreach ([$superAdmin, $hrd, $supervisor] as $admin) {
+            $this->assertDatabaseHas('notifications', [
+                'user_id' => $admin->id,
+                'notification_type' => 'leave_submitted',
+            ]);
+        }
+    }
+
+    public function test_approving_leave_notifies_employee(): void
+    {
+        $employee = $this->makeEmployee();
+        $user = $this->makeUser($employee);
+        $request = LeaveRequest::create([
+            'employee_id' => $employee->id,
+            'leave_type' => 'izin',
+            'start_date' => now()->toDateString(),
+            'end_date' => now()->toDateString(),
+            'approval_status' => ApprovalStatus::Pending,
+        ]);
+        $hrd = $this->makeAdmin(Role::Hrd);
+
+        $this->actingAs($hrd)->post("/admin/leave/{$request->id}/approve", ['approval_note' => 'OK'])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('notifications', [
+            'user_id' => $user->id,
+            'notification_type' => 'leave_approved',
+        ]);
+    }
+
+    public function test_admin_can_view_notifications_page(): void
+    {
+        $admin = $this->makeAdmin(Role::Supervisor);
+
+        $this->actingAs($admin)->get('/admin/notifications')->assertOk();
+    }
+
     public function test_employee_cannot_approve_leave(): void
     {
         $employee = $this->makeEmployee();

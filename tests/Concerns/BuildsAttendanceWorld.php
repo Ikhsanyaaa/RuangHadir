@@ -75,15 +75,15 @@ trait BuildsAttendanceWorld
         ], $overrides));
     }
 
-    protected function makeAdmin(Role $role = Role::Hrd): User
+    protected function makeAdmin(Role $role = Role::Hrd, array $overrides = []): User
     {
-        return User::create([
+        return User::create(array_merge([
             'name' => 'Admin ' . $role->value,
             'email' => $role->value . '@test.id',
             'password' => 'password',
             'role' => $role,
             'is_active' => true,
-        ]);
+        ], $overrides));
     }
 
     protected function makeSchedule(

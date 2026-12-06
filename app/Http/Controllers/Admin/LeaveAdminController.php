@@ -37,6 +37,8 @@ class LeaveAdminController extends Controller
 
     public function approve(Request $request, LeaveRequest $leaveRequest): RedirectResponse
     {
+        $this->authorize('approveLeave');
+
         $data = $request->validate(['approval_note' => ['nullable', 'string', 'max:500']]);
         $this->leave->approve($leaveRequest, $request->user(), $data['approval_note'] ?? null);
 
@@ -45,6 +47,8 @@ class LeaveAdminController extends Controller
 
     public function reject(Request $request, LeaveRequest $leaveRequest): RedirectResponse
     {
+        $this->authorize('approveLeave');
+
         $data = $request->validate([
             'approval_note' => ['nullable', 'string', 'max:500'],
         ]);
